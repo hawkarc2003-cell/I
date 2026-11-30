@@ -6,6 +6,8 @@ A static, responsive portfolio. The animated **My works** fan is the single home
 
 From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and visit `http://127.0.0.1:8000/` on the same computer. This is a local development server, not a public deployment.
 
+The homepage inlines `styles.css` to prevent an unstyled opening flash. After editing that stylesheet, run `python3 tools/sync_home_styles.py`; the tests check that the inline copy stays in sync.
+
 ## Service pages and prices
 
 - `service-pinterest.html`, `service-product-visuals.html` and `service-websites.html` contain the service-specific samples, inclusions, delivery and policies. The homepage links directly to them, including when JavaScript is disabled.

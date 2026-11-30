@@ -105,6 +105,16 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(self.page.links.count("https://instagram.com/theaeralla"), 1)
         self.assertEqual(self.page.links.count("https://in.pinterest.com/TRENDCART77/"), 1)
 
+    def test_homepage_styles_and_social_icons_are_ready_for_first_paint(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        marker = '<style id="homepage-styles">\n'
+        self.assertEqual(html.count(marker), 1)
+        inline = html.split(marker, 1)[1].split("</style>", 1)[0]
+        self.assertEqual(inline, (ROOT / "styles.css").read_text(encoding="utf-8"))
+        self.assertIn('<style>html { background: #102747; }</style>', html.split(marker, 1)[0])
+        self.assertNotIn('<link rel="stylesheet" href="styles.css">', html)
+        self.assertEqual(html.count('<svg viewBox="0 0 24 24" width="18" height="18"'), 2)
+
     def test_every_card_links_to_the_matching_original(self):
         for number in (f"{i:02}" for i in range(1, 13)):
             with self.subTest(project=number):
