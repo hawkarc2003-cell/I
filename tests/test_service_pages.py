@@ -239,7 +239,7 @@ class ServicePageTests(unittest.TestCase):
         self.assertEqual(len(cards), 2)
         expected = [
             ("https://hawkarc2003-cell.github.io/Theaeralla/", "assets/site-previews/theaeralla-portfolio.png"),
-            ("https://hawkarc2003-cell.github.io/Theaerallaptfl/", "assets/site-previews/theaerallaptfl-portfolio.png"),
+            ("https://hawkarc2003-cell.github.io/Protofolio/#about", "assets/site-previews/protofolio-about.png"),
         ]
         for card, (url, preview) in zip(cards, expected):
             image = one(card.find_all("img"))
